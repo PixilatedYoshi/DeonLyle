@@ -8,17 +8,10 @@ It is a plain static site. There is nothing to install or build: `index.html` is
 
 Upload the contents of this folder to the top level of the repository, so that `index.html` is not inside another folder.
 
-**Cloudflare Pages** (works with a private repository)
+**Railway** (how this site is hosted)
 
-1. In Cloudflare, create a Pages project and connect this repository.
-2. Leave the build command empty. Set the output folder to `/`.
-3. Add the domain under Custom domains.
-
-**GitHub Pages** (the free plan needs a public repository)
-
-1. In the repository, open Settings, then Pages.
-2. Deploy from the `main` branch, folder `/ (root)`.
-3. Enter the domain under Custom domain, then turn on Enforce HTTPS.
+1. The Railway service is connected to this repository. Every change to `main` goes online by itself.
+2. The domain is added in the service's Settings, under Networking. Railway shows two DNS records to add where the domain is managed.
 
 ## Update the site
 
@@ -55,6 +48,15 @@ result: [80, 95]
 - `index.html`: page layout, styles and behavior
 - `site.js`: words, games, photos and links
 - `globe.js`, `world.json`: the interactive globe
+- `share.jpg`: the picture shown when the link is texted or posted
 - `THIRD-PARTY-LICENSES.txt`: licenses for the fonts, map data and globe libraries
 
 Photos, artwork and logos belong to their owners and are not covered by those licenses.
+
+## Deon Dash (the mini-game)
+
+- `deon-dash.js` is the whole game. The artwork is `dash-city.png`, `dash-campus.png`, `dash-cosmic.png`, `dash-deon.png` and `dash-things.png`.
+- It sits at the bottom of the homepage, under the large logo. The Gaming tile in Side Quests links to it.
+- It saves only the best score and the sound setting, on the player's own device.
+- To change the game-over messages, edit the `LINES` list near the top of `deon-dash.js`.
+- To remove the game, delete the `deon-dash` section and the last script line in `index.html`, and `$('deon-dash').hidden` in the page script.

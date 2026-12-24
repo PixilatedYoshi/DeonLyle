@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://deonlyle.com/sitemap.xml
