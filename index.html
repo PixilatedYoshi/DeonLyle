@@ -23,6 +23,7 @@
 @font-face{font-family:"Barlow Condensed";font-style:italic;font-weight:800;font-display:swap;src:url(barlow-condensed-latin-800-italic.woff2) format('woff2')}
 @font-face{font-family:"Barlow";font-style:normal;font-weight:400;font-display:swap;src:url(barlow-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:"Barlow";font-style:normal;font-weight:600;font-display:swap;src:url(barlow-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:"Dash Pixel";font-display:swap;src:url(dash-pixel.woff2) format('woff2')}
 @font-face{font-family:"Barlow";font-style:normal;font-weight:700;font-display:swap;src:url(barlow-latin-700-normal.woff2) format('woff2')}
 @font-face{font-family:"Barlow";font-style:italic;font-weight:500;font-display:swap;src:url(barlow-latin-500-italic.woff2) format('woff2')}
 :root{color-scheme:dark;--black:#0B0816;--indigo:#17102E;--purple:#713BB8;--blue:#435CD1;--lav:#B49AF5;--red:#FF365B;--ivory:#F5EDE5;--line:#3a2a66;--head:"Barlow Condensed","Arial Narrow",Impact,sans-serif;--gut:max(5vw,20px)}
@@ -69,12 +70,21 @@ h1{font-size:min(9.6vw,196px);line-height:.84;white-space:nowrap;letter-spacing:
 .more{font-size:clamp(16px,1.25vw,22px);margin-top:.4vw;color:#d9cdf7}.acts{display:flex;flex-wrap:wrap;gap:14px 20px;margin:1.9vw 0 0 8px}
 @media(max-width:1100px){.sky{aspect-ratio:2/1}.copy{position:static;padding:8px var(--gut) 44px}h1{font-size:clamp(76px,17vw,170px)}.job{margin-top:14px;letter-spacing:.14em}.tag{margin-top:16px;font-size:28px}.more{margin-top:4px;font-size:17px}.acts{margin-top:24px}}
 @media(max-width:560px){.sky{aspect-ratio:1.5}h1{font-size:22.5vw}.job{font-size:18px;letter-spacing:.1em}.acts .btn{width:calc(100% - 8px);justify-content:center}}
+/* Mini Deon */
+.who{display:flex;align-items:flex-end;gap:clamp(18px,2.2vw,40px);position:relative}
+.md{all:unset;flex:none;position:relative;cursor:pointer;width:calc(68px*var(--s,1));height:calc(74px*var(--s,1));--s:1;margin-bottom:6px;-webkit-tap-highlight-color:transparent}.md-c{position:absolute;left:0;bottom:0;width:100%;height:calc(87px*var(--s));image-rendering:pixelated}
+.md::after{content:"";position:absolute;left:4px;right:4px;bottom:-1px;height:2px;background:var(--lav);opacity:.45}
+.md:focus-visible{outline:2px solid var(--lav);outline-offset:4px}.md-t{position:absolute;bottom:calc(100% + 1px);left:calc(46px*var(--s));image-rendering:pixelated;z-index:2;max-width:none}
+.md-h{position:absolute;left:calc(36px*var(--s) - 5px);bottom:calc(100% + 1px);width:10px;image-rendering:pixelated;animation:mdh 1.8s steps(2) infinite}.md:is(:hover,:focus-visible) .md-h{visibility:hidden}@keyframes mdh{50%{transform:translateY(3px)}}
+@media(max-width:560px){.who{display:block}.md{--s:.6667;position:absolute;right:0;bottom:36px;margin:0}.md::before{content:"";position:absolute;inset:-6px}.md-t{left:auto;right:0}}
+@media(max-width:359px){.md{bottom:61px}.tag{font-size:23px}}
+@media (prefers-reduced-motion:reduce){.md-h{animation:none}}
 #ribbon{border-block:1px solid var(--line);background:var(--indigo);padding:16px var(--gut);display:flex;flex-wrap:wrap;justify-content:center;gap:2px 22px;font:600 clamp(18px,2vw,28px)/1.3 var(--head);letter-spacing:.16em;text-transform:uppercase}
 #ribbon span+span::before{content:"/";color:var(--red);margin-right:22px;font-style:italic;font-weight:800}
 @media(max-width:700px){#ribbon{flex-direction:column;align-items:center}#ribbon span+span::before{content:none}}
 </style>
 <section id="home"><div class="sky"><div class="stage" id="stage"><img src="banner-lyle-3d.webp" width="2172" height="724" fetchpriority="high" alt="A player in silhouette, seen from behind with LYLE and the number 3 on his jersey, holds a basketball and looks up at a purple and blue Milky Way where stars form a howling wolf."></div></div>
-<div class="copy"><h1>Deon Lyle</h1><p class="job">Professional Basketball Player</p><p class="tag">Built for the journey.</p><p class="more">More than an athlete. A story still being written.</p>
+<div class="copy"><h1>Deon Lyle</h1><div class="who"><div><p class="job">Professional Basketball Player</p><p class="tag">Built for the journey.</p><p class="more">More than an athlete. A story still being written.</p></div><button type="button" class="md" id="mini" aria-label="Play Deon Dash. Goes to the game." hidden></button></div>
 <div class="acts"><a class="btn" href="#scout-profile">Explore Scout Profile</a><a class="btn ghost" href="https://youtu.be/ParZ6rwOgEI">Watch Highlights</a></div></div></section>
 
 <style>
@@ -176,6 +186,18 @@ h1:focus{outline:0}#game-film{background:var(--purple)}#game-film .in{display:fl
 <div class="q"><a href="#deon-dash" aria-label="Gaming: play Deon Dash"><figure><img src="gaming.webp" loading="lazy" alt="Game controller lit in purple"><figcaption>Gaming <small>Play Deon Dash</small></figcaption></figure></a><a href="#art" aria-label="Anime: see the art"><figure><img src="anime-tile.webp" loading="lazy" alt="Drawing of Deon as an anime fighter with spiked hair"><figcaption>Anime <small>See the art</small></figcaption></figure></a><a href="#kool-aid" aria-label="Kool-Aid: read the story"><figure><img src="koolaid-tile2.webp" loading="lazy" alt="Artwork of Deon Lyle in a white USA jersey beside the Kool-Aid Man"><figcaption>Kool-Aid <small>Read the story</small></figcaption></figure></a><button type="button" id="gotravel"><figure><img src="travel-1.webp" loading="lazy" alt="Deon stretching on a boulder above a misty hillside city"><figcaption>Travel <small>See the photos</small></figcaption></figure></button></div></div></section>
 
 <style>
+#deon-dash{background:var(--black);border-top:1px solid var(--line);padding-block:clamp(36px,3.4vw,56px)}#deon-dash .in{max-width:clamp(300px,calc((100svh - 300px)*2.02),1160px)}@media(max-height:520px){#deon-dash .in{max-width:calc((100svh - 84px)*2.02)}}.dt{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 40px;margin-bottom:26px}.dt h2{font-size:clamp(38px,4.2vw,58px)}
+#dd{position:relative;aspect-ratio:var(--ar,420/190);background:#1a0f3d;overflow:hidden}#dd canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}#dd canvas:focus-visible{outline:3px solid var(--lav);outline-offset:-3px}#dd.on canvas{touch-action:none;cursor:pointer}
+.dp{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px;text-align:center;background:#0b0816a8;font:16px/1.4 "Dash Pixel",monospace;-webkit-font-smoothing:none}.dp img{height:34%;width:auto}.dn,#ddmsg{font-size:40px;line-height:1.15;max-width:20ch;text-wrap:balance}#ddmsg{font-size:32px}.dn,#ddmsg,#ddgo{text-shadow:.0625em 0}.dn small{text-shadow:none;display:block;font-size:16px;color:#d6c6ff;margin-top:8px}#ddres{color:#ffd35a;max-width:36ch}
+.q1{font:600 clamp(18px,1.6vw,23px)/1 var(--head);letter-spacing:.14em;color:var(--lav);margin-bottom:12px}.q2{font:italic 500 clamp(21px,2vw,28px)/1.2 Barlow,sans-serif;margin-top:14px}
+.db{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:14px}.db div{display:flex;gap:10px}#deon-dash button{min-height:46px;padding:0 20px;font:700 17px Barlow,sans-serif;color:var(--ivory);background:none;border:2px solid var(--lav);border-radius:3px;cursor:pointer}#deon-dash #ddgo{background:var(--red);border-color:var(--red);color:#0B0816;margin-top:4px;padding:0 26px;border-radius:0;font:16px/1 "Dash Pixel",monospace}#deon-dash #ddgo:focus-visible{outline:3px solid var(--ivory);outline-offset:3px}@media(max-width:699px){.dn{font-size:32px}#ddmsg{font-size:24px}}@media(max-height:520px){.dn{font-size:24px}#ddmsg{font-size:24px}.dp{gap:6px}}#deon-dash button:disabled{opacity:.6;cursor:default}#ddsay{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:699px){#deon-dash{padding-inline:0}.dt,.db{padding-inline:var(--gut)}#dd{aspect-ratio:var(--ar,236/190)}}
+</style>
+<section id="deon-dash" class="band"><div class="in"><div class="dt"><div><p class="q1">SIDE QUEST // 001</p><h2>Deon Dash</h2><p class="q2">No Timeouts.</p></div><p>Everybody’s got a side quest. How far can you go?</p></div>
+<div id="dd"><canvas tabindex="0" role="application" aria-label="Deon Dash, a running game. Press space to start and to jump. Press Escape to pause."></canvas><div class="dp"><img src="logo.webp" width="720" height="751" loading="lazy" alt=""><div class="dn">Deon Dash<small>No Timeouts</small></div><div id="ddmsg" hidden></div><div id="ddres">Loading</div><button type="button" id="ddgo" disabled>Play</button></div><div id="ddsay" role="status"></div></div>
+<div class="db"><p>Jump with space, the up arrow or a tap.</p><div><button type="button" id="ddpause" hidden>Pause</button><button type="button" id="ddsound" aria-pressed="false">Sound off</button></div></div></div></section>
+
+<style>
 #contact{background:var(--indigo)}#contact .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 64px}#contact .in p{margin-top:22px}#ask li{border-top:1px solid var(--line);padding:16px 0}#ask b{font:600 28px/1.1 var(--head);display:block}#ask span{color:#d9cdf7;font-size:16px}#contact .acts{margin:26px 8px 0}
 @media(max-width:860px){#contact .in{grid-template-columns:1fr}}
 footer{padding:28px var(--gut) 36px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;align-items:center;font-size:15px;color:var(--lav)}#sign{background:radial-gradient(ellipse at 50% 40%,#2a1a58,#0B0816 68%);text-align:center;padding:clamp(48px,6vw,88px) var(--gut)}#sign img{width:clamp(170px,20vw,290px);height:auto;margin:0 auto 26px}#sign strong{display:block;font:italic 800 clamp(48px,6vw,84px)/.9 var(--head)}#sign p{margin:12px auto 0;font:italic 500 clamp(21px,2vw,28px)/1.3 Barlow,sans-serif}footer a{display:inline-block;padding:10px 0;margin-right:20px;color:var(--ivory)}
@@ -213,16 +235,6 @@ footer{padding:28px var(--gut) 36px;border-top:1px solid var(--line);display:fle
 <dialog id="box" aria-label="Photo viewer"><img id="bimg" alt=""><div><p id="bcap"></p><button type="button" id="bprev">Previous</button><button type="button" id="bnext">Next</button><button type="button" id="bclose">Close</button></div></dialog>
 
 <div id="sign"><img src="logo.webp" width="720" height="751" loading="lazy" alt="LYLESTYL emblem: a gold triangle inlaid with diamonds"><strong>LYLESTYL</strong><p>Built for the journey.</p></div>
-<style>
-#deon-dash{background:var(--black);border-top:1px solid var(--line);padding-block:clamp(36px,3.4vw,56px)}#deon-dash .in{max-width:clamp(300px,calc((100svh - 300px)*2.02),1160px)}@media(max-height:520px){#deon-dash .in{max-width:calc((100svh - 84px)*2.02)}}.dt{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 40px;margin-bottom:26px}.dt h2{font-size:clamp(38px,4.2vw,58px)}
-#dd{position:relative;aspect-ratio:var(--ar,420/190);background:#1a0f3d;overflow:hidden}#dd canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}#dd canvas:focus-visible{outline:3px solid var(--lav);outline-offset:-3px}#dd.on canvas{touch-action:none;cursor:pointer}
-.dp{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;text-align:center;background:#0b0816a8}.dp img{height:36%;width:auto}.dn,#ddmsg{font:italic 800 clamp(26px,4vw,48px)/1 var(--head);text-transform:uppercase;max-width:20ch;text-wrap:balance}.dn small{display:block;font-size:.55em;color:#d6c6ff;margin-top:3px}#ddres{font-weight:600}
-.db{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:14px}.db div{display:flex;gap:10px}#deon-dash button{min-height:46px;padding:0 20px;font:700 17px Barlow,sans-serif;color:var(--ivory);background:none;border:2px solid var(--lav);border-radius:3px;cursor:pointer}#deon-dash #ddgo{background:var(--red);border-color:var(--red);color:#0B0816;margin-top:8px;padding:0 30px}#deon-dash button:disabled{opacity:.6;cursor:default}#ddsay{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-width:699px){#deon-dash{padding-inline:0}.dt,.db{padding-inline:var(--gut)}#dd{aspect-ratio:var(--ar,236/190)}}
-</style>
-<section id="deon-dash" class="band"><div class="in"><div class="dt"><div><h2>Deon Dash</h2></div><p>Side Quest // 001. Three hearts, no timeouts.</p></div>
-<div id="dd"><canvas tabindex="0" role="application" aria-label="Deon Dash, a running game. Press space to start and to jump. Press Escape to pause."></canvas><div class="dp"><img src="logo.webp" width="720" height="751" loading="lazy" alt=""><div class="dn">Deon Dash<small>No Timeouts</small></div><div id="ddmsg" hidden></div><div id="ddres">Loading</div><button type="button" id="ddgo" disabled>Play</button></div><div id="ddsay" role="status"></div></div>
-<div class="db"><p>Jump with space, the up arrow or a tap.</p><div><button type="button" id="ddpause" hidden>Pause</button><button type="button" id="ddsound" aria-pressed="false">Sound off</button></div></div></div></section>
 <footer><div><a href="https://www.instagram.com/lylestyl/">Instagram</a><a href="https://www.youtube.com/@Lylestyl">YouTube</a></div><span>© 2026 LYLESTYL</span></footer>
 
 <script src="site.js"></script>
@@ -299,7 +311,7 @@ const spy=new IntersectionObserver(x=>x.forEach(n=>{if(n.isIntersecting)nav.quer
 nav.querySelectorAll('a').forEach(a=>spy.observe(document.querySelector(a.hash)));
 
 /* pages: #kool-aid and #art show their own page; any other link returns to the homepage at that section */
-const HOME=document.title,PAGES={'kool-aid':'Kool-Aid | LYLESTYL',art:'Deon, drawn | LYLESTYL'},route=()=>{const id=location.hash.slice(1),on=Object.hasOwn(PAGES,id),was=$('main').hidden;for(const p in PAGES)$(p).hidden=p!==id;$('main').hidden=$('deon-dash').hidden=on;document.title=on?PAGES[id]:HOME;
+const HOME=document.title,PAGES={'kool-aid':'Kool-Aid | LYLESTYL',art:'Deon, drawn | LYLESTYL'},route=()=>{const id=location.hash.slice(1),on=Object.hasOwn(PAGES,id),was=$('main').hidden;for(const p in PAGES)$(p).hidden=p!==id;$('main').hidden=on;document.title=on?PAGES[id]:HOME;
  const film=$('film');if(id==='art'&&!calm)film.play().catch(()=>{});else film.pause();
  if(on){nav.querySelectorAll('a').forEach(a=>a.hash==='#side-quests'?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo({top:0,behavior:'instant'});$(id).querySelector('h1').focus({preventScroll:true})}
  else if(was){const x=document.getElementById(id);x?x.scrollIntoView({behavior:'instant'}):scrollTo(0,0)}};
@@ -311,4 +323,5 @@ if(!calm){const st=$('stage');st.insertAdjacentHTML('beforeend',[[478,70],[285,1
 }
 </script>
 <script src="deon-dash.js" defer></script>
+<script src="mini-deon.js" defer></script>
 </body></html>

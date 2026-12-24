@@ -55,8 +55,15 @@ Photos, artwork and logos belong to their owners and are not covered by those li
 
 ## Deon Dash (the mini-game)
 
-- `deon-dash.js` is the whole game. The artwork is `dash-city.png`, `dash-campus.png`, `dash-cosmic.png`, `dash-deon.png` and `dash-things.png`.
-- It sits at the bottom of the homepage, under the large logo. The Gaming tile in Side Quests links to it.
+- `deon-dash.js` is the whole game. The artwork is `dash-hometown.png`, `dash-campus.png`, `dash-overseas.png`, `dash-cosmic.png`, `dash-deon.png` and `dash-things.png`, and the pixel lettering is `dash-pixel.woff2`.
+- The four stages change every 500 points.
+- It sits on the homepage between Side Quests and Contact. The Gaming tile in Side Quests links to it.
 - It saves only the best score and the sound setting, on the player's own device.
 - To change the game-over messages, edit the `LINES` list near the top of `deon-dash.js`.
-- To remove the game, delete the `deon-dash` section and the last script line in `index.html`, and `$('deon-dash').hidden` in the page script.
+- To remove the game, delete the `deon-dash` section and the last script line in `index.html`.
+
+## Mini Deon
+
+- The small animated Deon beside "Professional Basketball Player" is `mini-deon.js` with the artwork `mini-deon.png`. Clicking him goes to the game.
+- To change what he says, edit the `SAY` list near the top of `mini-deon.js`.
+- To remove him, delete the button with `id="mini"` in `index.html`.
