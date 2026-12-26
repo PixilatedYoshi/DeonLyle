@@ -67,3 +67,8 @@ Photos, artwork and logos belong to their owners and are not covered by those li
 - The small animated Deon beside "Professional Basketball Player" is `mini-deon.js` with the artwork `mini-deon.png`. Clicking him goes to the game.
 - To change what he says, edit the `SAY` list near the top of `mini-deon.js`.
 - To remove him, delete the button with `id="mini"` in `index.html`.
+
+## The big-game feature under the banner
+
+- In `site.js`, add a `story` line (title and text) to a finished game. The newest game with a story and a result appears under the banner.
+- To hide it, delete that `story` line.

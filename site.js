@@ -18,12 +18,23 @@ window.SITE = {
 
   /* result: null until a score is entered. The page never guesses one. */
   games: [
-    { tip: "2026-12-25T14:30:00Z", home: "Al Salam", away: "Al Qadsiah", venue: "Prince Nayef Sports City, Qatif", result: null },
-    { tip: "2026-12-21", home: "Al Qadsiah", away: "AlUla", venue: "", result: [80, 95],
+    { tip: "2027-02-05T13:00:00Z", home: "Al Fateh", away: "Al Qadsiah", venue: "Al Fateh Club", result: null },
+    { tip: "2027-01-29T12:00:00Z", home: "Al Qadsiah", away: "Ohod", venue: "Qatif", result: null },
+    { tip: "2027-01-22T14:00:00Z", home: "Al Qadsiah", away: "Al Salam", venue: "Qatif", result: null },
+    { tip: "2027-01-15T15:00:00Z", home: "AlUla", away: "Al Qadsiah", venue: "AlUla Academy", result: null },
+    { tip: "2027-01-08T13:00:00Z", home: "Al Qadsiah", away: "Al Ittihad", venue: "Dammam", result: null },
+    { tip: "2027-01-01T14:00:00Z", home: "Al Qadsiah", away: "Al Fateh", venue: "Qatif", result: null },
+    { tip: "2026-12-28T13:00:00Z", home: "Ohod", away: "Al Qadsiah", venue: "AlUla Academy", result: null },
+    { tip: "2026-12-25T14:30:00Z", home: "Al Salam", away: "Al Qadsiah", venue: "Prince Nayef Sports City, Qatif", result: [68, 84],
+      /* story: the feature under the banner. The newest game with a story is shown; delete the story line to hide it. */
+      story: { title: "Comeback win", text: "Down 22 at halftime. Won by 16." },
+      line: { source: "Qadsiah game graphic", points: 33, rows: [["Rebounds", "6"], ["Steals", "3"], ["Assists", "2"], ["Blocks", "1"]] },
+      graphic: { src: "alsalam-stats.webp", w: 1120, h: 1404, alt: "Game graphic of Deon Lyle rising for a one-handed dunk in a red Qadsiah number 3 jersey: 33 points, 6 rebounds, 3 steals, 2 assists and 1 block" } },
+    { tip: "2026-12-21T13:00:00Z", home: "Al Qadsiah", away: "AlUla", venue: "Dammam", result: [80, 95],
       line: { source: "Qadsiah game graphic", points: 28, rows: [["Field goals", "9 of 18"], ["Three-pointers", "3 of 7"], ["Rebounds", "4"], ["Assists", "3"], ["Steals", "1"], ["Blocks", "1"]] },
       graphic: { src: "alula-stats.webp", alt: "Game graphic of Deon Lyle dribbling in a white Qadsiah number 3 jersey, with his statistics against AlUla" } }
   ],
-  gamesSource: { name: "Sofascore", url: "https://www.sofascore.com/basketball/player/deon-lyle/2940706", updated: "2026-12-24" },
+  gamesSource: { name: "Sofascore", url: "https://www.sofascore.com/basketball/player/deon-lyle/2940706", updated: "2026-12-25" },
 
   /* geo: longitude, latitude of the team city, for the live globe. at: position on the still fallback globe. */
   journey: [
@@ -103,6 +114,8 @@ window.SITE = {
     profile: "https://www.instagram.com/lylestyl/",
     staleSince: null,
     posts: [
+      { id: "alsalam", kind: "", date: "2026-12-25T12:00:00Z", link: "https://www.instagram.com/lylestyl/", caption: "33 points at Al Salam, with 6 rebounds, 3 steals, 2 assists and a block. Al Qadsiah came back from 22 down at halftime.",
+        media: [{ src: "alsalam-dunk.webp", alt: "Deon rises for a one-handed dunk in a red Qadsiah uniform", pos: "60% 12%" }] },
       { id: "alula", kind: "", date: "2026-12-21T12:00:00Z", link: "https://www.instagram.com/lylestyl/", caption: "28 points against AlUla. Deon went 9 of 18 from the field and 3 of 7 from three, with 4 rebounds and 3 assists.",
         media: [{ src: "qadsiah.webp", alt: "Deon drives past a defender for Al Qadsiah", pos: "78% 40%" }, { src: "alula-stats.webp", alt: "Game graphic with Deon's statistics against AlUla", pos: "20% 0%" }] },
       { id: "mvp", kind: "2026 season", date: null, link: "https://www.instagram.com/lylestyl/", caption: "Most Valuable Player of The Basketball League with the Great Falls Electric: 25.5 points, 9.4 rebounds and 5.5 assists a game.", media: [{ src: "mvp-poster.webp", alt: "Poster naming Deon Lyle MVP of The Basketball League", pos: "50% 12%" }] },

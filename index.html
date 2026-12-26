@@ -85,7 +85,7 @@ h1{font-size:min(9.6vw,196px);line-height:.84;white-space:nowrap;letter-spacing:
 </style>
 <section id="home"><div class="sky"><div class="stage" id="stage"><img src="banner-lyle-3d.webp" width="2172" height="724" fetchpriority="high" alt="A player in silhouette, seen from behind with LYLE and the number 3 on his jersey, holds a basketball and looks up at a purple and blue Milky Way where stars form a howling wolf."></div></div>
 <div class="copy"><h1>Deon Lyle</h1><div class="who"><div><p class="job">Professional Basketball Player</p><p class="tag">Built for the journey.</p><p class="more">More than an athlete. A story still being written.</p></div><button type="button" class="md" id="mini" aria-label="Play Deon Dash. Goes to the game." hidden></button></div>
-<div class="acts"><a class="btn" href="#scout-profile">Explore Scout Profile</a><a class="btn ghost" href="https://youtu.be/ParZ6rwOgEI">Watch Highlights</a></div></div></section>
+<div class="acts"><a class="btn" href="#scout-profile">Explore Scout Profile</a><a class="btn ghost" href="https://youtu.be/zgDhKHdiUNY">Watch Highlights</a></div></div></section>
 
 <style>
 #now{display:grid;grid-template-columns:minmax(0,5.9fr) minmax(0,5.4fr) minmax(0,10fr);border-top:1px solid var(--line)}#now.solo{grid-template-columns:1fr 1fr}
@@ -102,6 +102,16 @@ h1{font-size:min(9.6vw,196px);line-height:.84;white-space:nowrap;letter-spacing:
 @media(max-width:1180px){#now{grid-template-columns:1fr 1fr}#now>#latest{grid-column:1/-1;padding-left:var(--gut)}.ng{padding-right:var(--gut)!important}}
 @media(max-width:620px){#now,#now.solo{grid-template-columns:1fr}#now>div,#now>#latest{padding:26px var(--gut)}.nt,.ng{gap:16px}.lb{gap:14px 16px;grid-template-columns:1fr}.lm{height:auto;aspect-ratio:1}}
 </style>
+<style>
+#feat{background:linear-gradient(100deg,var(--black) 35%,#2a0f2b 100%);border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:28px clamp(32px,5vw,88px);align-items:center;padding:clamp(40px,4.4vw,68px) var(--gut)}#feat[hidden]{display:none}
+#feat .state{margin-bottom:12px}#feat h2{font-size:clamp(56px,8vw,124px);line-height:.88}#feat h2::after{content:none}
+.fs{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 26px;margin:clamp(20px,2.4vw,34px) 0 14px}.fs b{font:italic 800 clamp(64px,8.4vw,132px)/.9 var(--head)}.fs u{text-decoration-color:var(--red);text-decoration-thickness:.07em;text-underline-offset:.1em}.fs span{font:600 clamp(22px,2vw,30px)/1.15 var(--head);color:var(--lav)}
+#feat .ft{font:italic 500 clamp(22px,2vw,30px)/1.3 Barlow,sans-serif}#feat .fl{margin-top:16px;font-size:18px;max-width:52ch}
+#feat button{all:unset;cursor:zoom-in;display:block;justify-self:end;width:min(100%,430px)}#feat button:focus-visible{outline:3px solid var(--lav);outline-offset:4px}#feat img{display:block;width:100%;height:auto}
+@media(max-width:760px){#feat{grid-template-columns:1fr}#feat button{justify-self:stretch;width:100%}}
+</style>
+<section id="feat" aria-label="Latest game" hidden></section>
+
 <section id="now" aria-label="Right now"><div class="nt"><div><h2 id="nteam"></h2><p id="nwhere"></p></div><div id="nlast"></div></div><div class="ng" id="nnext"></div>
 <div id="latest"><div class="lh"><h2>The Latest<span>Beyond the Game</span></h2><p id="lsrc"></p></div><div id="lbody" aria-live="polite"><div class="lempty"><p>Loading the latest post</p></div></div></div></section>
 <div id="ribbon"><span>Nebraska roots</span><span>Pro basketball</span><span id="country">Saudi Arabia</span></div>
@@ -157,13 +167,14 @@ h1{font-size:min(9.6vw,196px);line-height:.84;white-space:nowrap;letter-spacing:
 .state{font-size:18px;font-weight:600;color:var(--red);margin-bottom:14px}.venue{margin-top:18px;font-size:18px}
 .times div{border-top:1px solid var(--line);padding:14px 0}.times dt{color:var(--lav);font-size:15px}.times dd{font:600 clamp(27px,2.8vw,38px)/1.1 var(--head)}
 .past{margin-top:52px;border-top:3px solid var(--ivory)}.past h3{font-size:26px;padding:16px 0 4px}.past li{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}.past b{font:600 32px/1 var(--head)}.past u{text-decoration-color:var(--red);text-decoration-thickness:4px;text-underline-offset:6px}.past span:nth-child(2){font:600 24px/1.1 var(--head)}
+#up small{display:block;font:400 16px/1.35 Barlow,sans-serif;color:var(--lav);margin-top:4px}#up b{font-size:26px;text-align:right}
 #gline{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 56px;margin-top:36px;align-items:center}#gline button{all:unset;cursor:zoom-in;display:block}#gline button:focus-visible{outline:3px solid var(--lav);outline-offset:4px}#gline img{width:100%;height:auto}
 #gline h3{font-size:26px}#gline h3 b{font:italic 800 clamp(96px,11vw,170px)/.85 var(--head);color:var(--red);display:inline-block;margin-right:.1em}#gline h3 span{font-size:clamp(34px,3.6vw,54px)}#gline dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin-top:22px}#gline dl div{border-top:1px solid var(--line);padding:12px 0}#gline dt{color:var(--lav);font-size:15px}#gline dd{font:600 30px/1.1 var(--head)}
 @media(max-width:760px){#gline{grid-template-columns:1fr}}
 .src{font-size:15px;color:var(--lav);margin-top:18px}
 @media(max-width:760px){.next{grid-template-columns:1fr}.past li{grid-template-columns:minmax(0,1fr) auto}.past li span:first-child{grid-column:1/-1;margin-bottom:-10px;font-size:15px;color:var(--lav)}}
 </style>
-<section id="game-schedule" class="band"><div class="in"><h2>Game schedule</h2><div class="next" id="next"></div><div class="past"><h3>Recent results</h3><ul id="past"></ul><div id="gline"></div></div><p class="src" id="src"></p></div></section>
+<section id="game-schedule" class="band"><div class="in"><h2>Game schedule</h2><div class="next" id="next"></div><div class="past" id="upbox" hidden><h3>Upcoming games</h3><ul id="up"></ul></div><div class="past"><h3>Recent results</h3><ul id="past"></ul><div id="gline"></div></div><p class="src" id="src"></p></div></section>
 
 <style>
 #beyond{position:relative;background:var(--black);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
@@ -181,7 +192,7 @@ h1:focus{outline:0}#game-film{background:var(--purple)}#game-film .in{display:fl
 .q>a,.q>button{all:unset;display:block;cursor:pointer}.q>:focus-visible figure{box-shadow:inset 0 0 0 4px var(--ivory)}.q>:is(a,button):hover img{transform:scale(1.05)}
 @media(max-width:1000px){.q{grid-template-columns:1fr 1fr}}
 </style>
-<section id="game-film" class="band"><div class="in"><div><h2>Game film</h2><p>Highlights, full games and more on Deon’s YouTube channel.</p></div><div class="acts"><a class="btn" href="https://youtu.be/ParZ6rwOgEI">Latest highlights</a><a class="btn" href="https://www.youtube.com/@Lylestyl">YouTube channel</a></div></div></section>
+<section id="game-film" class="band"><div class="in"><div><h2>Game film</h2><p>Highlights, full games and more on Deon’s YouTube channel.</p></div><div class="acts"><a class="btn" href="https://youtu.be/zgDhKHdiUNY">Latest highlights</a><a class="btn" href="https://www.youtube.com/@Lylestyl">YouTube channel</a></div></div></section>
 <section id="side-quests" class="band"><div class="in"><div><h2>Side quests</h2><p>What Deon is into when the ball stops bouncing.</p></div>
 <div class="q"><a href="#deon-dash" aria-label="Gaming: play Deon Dash"><figure><img src="gaming.webp" loading="lazy" alt="Game controller lit in purple"><figcaption>Gaming <small>Play Deon Dash</small></figcaption></figure></a><a href="#art" aria-label="Anime: see the art"><figure><img src="anime-tile.webp" loading="lazy" alt="Drawing of Deon as an anime fighter with spiked hair"><figcaption>Anime <small>See the art</small></figcaption></figure></a><a href="#kool-aid" aria-label="Kool-Aid: read the story"><figure><img src="koolaid-tile2.webp" loading="lazy" alt="Artwork of Deon Lyle in a white USA jersey beside the Kool-Aid Man"><figcaption>Kool-Aid <small>Read the story</small></figcaption></figure></a><button type="button" id="gotravel"><figure><img src="travel-1.webp" loading="lazy" alt="Deon stretching on a boulder above a misty hillside city"><figcaption>Travel <small>See the photos</small></figcaption></figure></button></div></div></section>
 
@@ -274,14 +285,20 @@ const drawGames=()=>{const now=Date.now(),open=S.games.filter(g=>!g.result).sort
   $('next').innerHTML=`<div><p class="state">${left}</p><h3>${e(g.away)}<small>at</small>${e(g.home)}</h3><p class="venue">${e(g.venue)}</p></div><dl class="times"><div><dt>Saudi Arabia</dt><dd>${fmt(d,'Asia/Riyadh')}</dd></div><div><dt>Your time (${e(me.split('/').pop().replace(/_/g,' '))})</dt><dd>${fmt(d,me)}</dd></div></dl>`}
  else $('next').innerHTML='<div><h3>Next game to be announced</h3><p class="venue">The next fixture appears here once it is confirmed.</p></div>';
  $('nnext').innerHTML=g?(()=>{const d=new Date(g.tip),h=g.home===S.team.name;return `<div><p class="state">${d<=now?'Under way or just finished':'Next game'}</p><h2>${h?'vs':'at'} ${e(h?g.away:g.home)}</h2><p class="venue">${e(g.venue)}</p></div><dl><div><dt>Saudi Arabia</dt><dd>${fmt(d,'Asia/Riyadh')}</dd></div><div><dt>Your time</dt><dd>${fmt(d)}</dd></div></dl>`})():'<div><p class="state">Next game</p><h2>To be announced</h2></div>';
+ const later=open.filter(x=>+new Date(x.tip)>now&&x!==g),part=(d,tz,o)=>new Intl.DateTimeFormat('en-US',{...o,timeZone:tz}).format(d),clock={hour:'numeric',minute:'2-digit'};$('upbox').hidden=!later.length;
+ $('up').innerHTML=later.map(x=>{const d=new Date(x.tip),h=x.home===S.team.name;return `<li><span>${part(d,'Asia/Riyadh',{month:'short',day:'numeric',year:'numeric'})}</span><span>${h?'vs':'at'} ${e(h?x.away:x.home)}<small>${e(x.venue)}</small></span><b>${part(d,'Asia/Riyadh',clock)}<small>Saudi Arabia</small><small>${part(d,undefined,{weekday:'short',...clock})} your time</small></b></li>`}).join('');
  const day=t=>new Date(t.slice(0,10)+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
  $('past').innerHTML=S.games.filter(x=>x.result||+new Date(x.tip)+HOLD<=now).sort((a,b)=>a.tip<b.tip?1:-1).map(x=>{const h=x.home===S.team.name,o=h?x.away:x.home;let r='Score to come';if(x.result){const[a,b]=h?x.result:[x.result[1],x.result[0]];r=`<u aria-label="${e(S.team.name)} ${a}">${a}</u>–${b}`}return `<li><span>${day(x.tip)}</span><span>${h?'vs':'at'} ${e(o)}</span><b>${r}</b></li>`}).join('')};
 const L=S.games.filter(g=>g.line).sort((a,b)=>a.tip<b.tip?1:-1)[0];
-if(L){const o=L.home===S.team.name?L.away:L.home;$('gline').innerHTML=(L.graphic?`<button type="button"><img src="${e(L.graphic.src)}" width="1199" height="1312" loading="lazy" alt="${e(L.graphic.alt)}"></button>`:'<span></span>')+`<div><h3><b>${e(L.line.points)}</b><span>points vs ${e(o)}</span></h3><dl>${L.line.rows.map(([a,b])=>`<div><dt>${e(a)}</dt><dd>${e(b)}</dd></div>`).join('')}</dl></div>`;const gb=$('gline').querySelector('button');if(gb)gb.onclick=()=>view([{...L.graphic,cap:'Deon vs '+o}],0)}
+if(L){const o=L.home===S.team.name?L.away:L.home;$('gline').innerHTML=(L.graphic?`<button type="button"><img src="${e(L.graphic.src)}" width="${+L.graphic.w||1199}" height="${+L.graphic.h||1312}" loading="lazy" alt="${e(L.graphic.alt)}"></button>`:'<span></span>')+`<div><h3><b>${e(L.line.points)}</b><span>points vs ${e(o)}</span></h3><dl>${L.line.rows.map(([a,b])=>`<div><dt>${e(a)}</dt><dd>${e(b)}</dd></div>`).join('')}</dl></div>`;const gb=$('gline').querySelector('button');if(gb)gb.onclick=()=>view([{...L.graphic,cap:'Deon vs '+o}],0)}
+/* feature under the banner: the newest finished game that has a story */
+const Z=S.games.filter(g=>g.story&&g.result).sort((a,b)=>a.tip<b.tip?1:-1)[0];
+if(Z){const h=Z.home===S.team.name,o=h?Z.away:Z.home,[a,b]=h?Z.result:[Z.result[1],Z.result[0]],F=$('feat'),low={Points:'point',Rebounds:'rebound',Steals:'steal',Assists:'assist',Blocks:'block'},n=Z.line?[['Points',Z.line.points],...Z.line.rows].filter(r=>low[r[0]]).map(([k,v])=>`${v} ${low[k]}${+v===1?'':'s'}`):[],T=n.length>1?n.slice(0,-1).join(', ')+' and '+n[n.length-1]:n.join('');
+ F.innerHTML=`<div><p class="state">Latest game, ${h?'vs':'at'} ${e(o)}</p><h2>${e(Z.story.title)}</h2><p class="fs"><b><u aria-label="${e(S.team.name)} ${+a}">${+a}</u>–${+b}</b><span>${e(S.team.name)}<br>${e(o)}</span></p><p class="ft">${e(Z.story.text)}</p>${T?`<p class="fl">Deon had ${e(T)}.</p>`:''}</div>${Z.graphic?`<button type="button" aria-label="Open the game graphic larger"><img src="${e(Z.graphic.src)}" width="${+Z.graphic.w||1199}" height="${+Z.graphic.h||1312}" alt="${e(Z.graphic.alt)}"></button>`:''}`;F.hidden=false;const fb=F.querySelector('button');if(fb)fb.onclick=()=>view([{...Z.graphic,cap:'Deon '+(h?'vs ':'at ')+o}],0)}
 drawGames();setInterval(drawGames,6e4);
 const G=S.gamesSource;$('nteam').textContent=S.team.name;$('nwhere').innerHTML=[S.team.city+', '+S.team.country,S.team.league,S.team.position+', number '+S.team.number].map(e).join('<br>');
 if(L){const o=L.home===S.team.name?L.away:L.home,v=k=>(L.line.rows.find(r=>r[0]===k)||[])[1];$('nlast').innerHTML=`<p>Last game vs ${e(o)}</p><strong>${e(L.line.points)} points</strong><p>${e(v('Rebounds'))} rebounds, ${e(v('Assists'))} assists</p>`}
-$('src').innerHTML=`Schedule and scores from <a href="${e(G.url)}">${e(G.name)}</a>, checked ${new Date(G.updated+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}. Tip-off times can change.`;
+$('src').innerHTML=`Schedule from Deon's team, updated ${new Date(G.updated+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}. Tip-off times can change. More at <a href="${e(G.url)}">${e(G.name)}</a>.`;
 
 /* The Latest: draws saved posts only. A failure here leaves the rest of the page alone. */
 const latest=F=>{const box=$('lbody'),off=!F||F.mode==='off';$('latest').hidden=off;$('now').classList.toggle('solo',off);if(off)return;
