@@ -29,7 +29,7 @@ window.SITE = {
       /* story: the feature under the banner. The newest game with a story is shown; delete the story line to hide it. */
       story: { title: "Comeback win", text: "Down 22 at halftime. Won by 16." },
       line: { source: "Qadsiah game graphic", points: 33, rows: [["Rebounds", "6"], ["Steals", "3"], ["Assists", "2"], ["Blocks", "1"]] },
-      graphic: { src: "alsalam-stats.webp", w: 1120, h: 1404, alt: "Game graphic of Deon Lyle rising for a one-handed dunk in a red Qadsiah number 3 jersey: 33 points, 6 rebounds, 3 steals, 2 assists and 1 block" } },
+      graphic: { src: "alsalam-game.webp", w: 1320, h: 1649, alt: "Game graphic of Deon Lyle rising for a one-handed dunk in a red Qadsiah number 3 jersey: 33 points, 6 rebounds, 3 steals, 2 assists and 1 block" } },
     { tip: "2026-12-21T13:00:00Z", home: "Al Qadsiah", away: "AlUla", venue: "Dammam", result: [80, 95],
       line: { source: "Qadsiah game graphic", points: 28, rows: [["Field goals", "9 of 18"], ["Three-pointers", "3 of 7"], ["Rebounds", "4"], ["Assists", "3"], ["Steals", "1"], ["Blocks", "1"]] },
       graphic: { src: "alula-stats.webp", alt: "Game graphic of Deon Lyle dribbling in a white Qadsiah number 3 jersey, with his statistics against AlUla" } }
