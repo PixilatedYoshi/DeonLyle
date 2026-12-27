@@ -72,3 +72,9 @@ Photos, artwork and logos belong to their owners and are not covered by those li
 
 - In `site.js`, add a `story` line (title and text) to a finished game. The newest game with a story and a result appears under the banner.
 - To hide it, delete that `story` line.
+
+## The Latest (live Instagram)
+
+- The section shows Instagram's own embed of Deon's public profile, so new posts appear without any change to the site. It needs no login, key or paid service.
+- It works only while the profile is public and Instagram's setting to allow embeds is on.
+- If Instagram does not load within 12 seconds, the saved `posts` in `site.js` are shown. To always show the saved posts, set `mode` to `"site"`.

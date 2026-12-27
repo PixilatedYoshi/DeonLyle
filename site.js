@@ -110,12 +110,14 @@ window.SITE = {
 
   /* The Latest. mode: "site" = updates written for this page, "manual" = one chosen post, "live" = Instagram feed, "off" = hidden */
   latest: {
-    mode: "site",
+    /* "embed" shows Deon's live Instagram. "site" shows the saved posts below, which also stand in if Instagram does not load. */
+    mode: "embed",
+    embed: "https://www.instagram.com/lylestyl/embed/",
     profile: "https://www.instagram.com/lylestyl/",
     staleSince: null,
     posts: [
       { id: "alsalam", kind: "", date: "2026-12-25T12:00:00Z", link: "https://www.instagram.com/lylestyl/", caption: "33 points at Al Salam, with 6 rebounds, 3 steals, 2 assists and a block. Al Qadsiah came back from 22 down at halftime.",
-        media: [{ src: "alsalam-dunk.webp", alt: "Deon rises for a one-handed dunk in a red Qadsiah uniform", pos: "60% 12%" }] },
+        media: [{ src: "alsalam-photo.webp", alt: "Deon rises for a one-handed dunk in a red Qadsiah uniform", pos: "60% 12%" }] },
       { id: "alula", kind: "", date: "2026-12-21T12:00:00Z", link: "https://www.instagram.com/lylestyl/", caption: "28 points against AlUla. Deon went 9 of 18 from the field and 3 of 7 from three, with 4 rebounds and 3 assists.",
         media: [{ src: "qadsiah.webp", alt: "Deon drives past a defender for Al Qadsiah", pos: "78% 40%" }, { src: "alula-stats.webp", alt: "Game graphic with Deon's statistics against AlUla", pos: "20% 0%" }] },
       { id: "mvp", kind: "2026 season", date: null, link: "https://www.instagram.com/lylestyl/", caption: "Most Valuable Player of The Basketball League with the Great Falls Electric: 25.5 points, 9.4 rebounds and 5.5 assists a game.", media: [{ src: "mvp-poster.webp", alt: "Poster naming Deon Lyle MVP of The Basketball League", pos: "50% 12%" }] },

@@ -112,6 +112,7 @@ h1{font-size:min(9.6vw,196px);line-height:.84;white-space:nowrap;letter-spacing:
 </style>
 <section id="feat" aria-label="Latest game" hidden></section>
 
+<style>.lig{max-width:600px;min-height:420px;background:var(--panel,#17102b)}.lig iframe{display:block;width:100%;height:420px;border:0;opacity:0;transition:opacity .3s}.lig.on{min-height:0;background:#fff}.lig.on iframe{opacity:1}#lbody>.la{margin-top:18px}</style>
 <section id="now" aria-label="Right now"><div class="nt"><div><h2 id="nteam"></h2><p id="nwhere"></p></div><div id="nlast"></div></div><div class="ng" id="nnext"></div>
 <div id="latest"><div class="lh"><h2>The Latest<span>Beyond the Game</span></h2><p id="lsrc"></p></div><div id="lbody" aria-live="polite"><div class="lempty"><p>Loading the latest post</p></div></div></div></section>
 <div id="ribbon"><span>Nebraska roots</span><span>Pro basketball</span><span id="country">Saudi Arabia</span></div>
@@ -182,7 +183,7 @@ h1{font-size:min(9.6vw,196px);line-height:.84;white-space:nowrap;letter-spacing:
 .fam{align-self:center;clip-path:polygon(7% 0,100% 0,100% 100%,0 100%)}.fam img{width:100%;height:auto}
 @media(max-width:860px){#beyond{grid-template-columns:1fr}.fam{order:-1;clip-path:polygon(0 0,100% 0,100% 93%,0 100%)}.life{padding-top:28px}}
 </style>
-<section id="beyond"><div class="life"><h2>Beyond basketball</h2><ul><li>Father</li><li>Believer</li><li>Entrepreneur</li><li>Future school founder</li></ul><blockquote>The story is bigger than basketball. The purpose is bigger than me.</blockquote></div><div class="fam"><img src="family.webp" width="800" height="533" loading="lazy" alt="Deon sitting on a garden wall eating ice cream with two young children"></div></section>
+<section id="beyond"><div class="life"><h2>Beyond basketball</h2><ul><li>Father</li><li>Believer</li><li>Entrepreneur</li></ul><blockquote>The story is bigger than basketball. The purpose is bigger than me.</blockquote></div><div class="fam"><img src="family.webp" width="800" height="533" loading="lazy" alt="Deon sitting on a garden wall eating ice cream with two young children"></div></section>
 
 <style>
 h1:focus{outline:0}#game-film{background:var(--purple)}#game-film .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:28px 48px}#game-film p{margin-top:20px;font-size:19px;max-width:44ch}#game-film .btn::before{background:var(--black);border:0}#game-film .acts{margin:0 8px}#game-film h2::after{background:var(--ivory)}
@@ -303,7 +304,13 @@ $('src').innerHTML=`Schedule from Deon's team, updated ${new Date(G.updated+'T12
 /* The Latest: draws saved posts only. A failure here leaves the rest of the page alone. */
 const latest=F=>{const box=$('lbody'),off=!F||F.mode==='off';$('latest').hidden=off;$('now').classList.toggle('solo',off);if(off)return;
  const P=(F.posts||[]).filter(p=>!p.hidden&&p.media&&p.media.length).slice(0,4),when=p=>p.date?new Date(p.date).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}):'';
- $('lsrc').textContent={site:'',manual:"Featured post, chosen by Deon's team"}[F.mode]??'Instagram, @lylestyl'+(F.staleSince?'. Last updated '+when({date:F.staleSince}):'');
+ $('lsrc').textContent={site:'',embed:'',manual:"Featured post, chosen by Deon's team"}[F.mode]??'Instagram, @lylestyl'+(F.staleSince?'. Last updated '+when({date:F.staleSince}):'');
+ if(F.mode==='embed'){const saved=()=>latest({...F,mode:'site'});box.innerHTML=`<div class="lig"><iframe title="Deon Lyle's latest Instagram posts" scrolling="no" allowtransparency="true"></iframe></div><div class="la"><a href="${e(F.profile)}">Follow on Instagram</a></div>`;
+  const w=box.querySelector('.lig'),f=w.firstChild;let timer;
+  const hear=v=>{if(v.origin!=='https://www.instagram.com'||v.source!==f.contentWindow)return;let d;try{d=JSON.parse(v.data)}catch(x){return}const h=d&&d.type==='MEASURE'&&+d.details?.height;if(h>200&&h<1600){clearTimeout(timer);f.style.height=Math.ceil(h)+'px';w.classList.add('on')}};
+  addEventListener('message',hear);
+  const go=()=>{f.src=F.embed;timer=setTimeout(()=>{removeEventListener('message',hear);saved()},12e3)};
+  if('IntersectionObserver'in window){const o=new IntersectionObserver(x=>{if(x.some(q=>q.isIntersecting)){o.disconnect();go()}},{rootMargin:'600px'});o.observe(w)}else go();return}
  if(!P.length){box.innerHTML=`<div class="lempty"><b>More soon</b><p>Follow Deon on Instagram for new posts.</p><a class="btn" href="${e(F.profile)}">Open Instagram</a></div>`;return}
  let at=0,n=0,open=false;const draw=()=>{const p=P[at],m=p.media[n],k=p.media.length;
   box.innerHTML=`<div class="lb"><div class="lm">${m.video?`<video src="${e(m.video)}" poster="${e(m.src)}" controls playsinline preload="none" aria-label="${e(m.alt)}"></video>`:`<img src="${e(m.src)}" alt="${e(m.alt)}" style="object-position:${e(m.pos||'50% 50%')}">`}${k>1?`<div class="lc"><span>${n+1} of ${k}</span><button type="button" data-d="-1" aria-label="Previous image">‹</button><button type="button" data-d="1" aria-label="Next image">›</button></div>`:''}</div><div class="lt"><div><small>${e([when(p),p.kind].filter(Boolean).join(', '))}</small><p id="lcap" class="${open?'':'fold'}">${e(p.caption||'')}</p><div class="la"><button type="button" id="lmore" aria-expanded="${open}" hidden>${open?'Show less':'Read more'}</button><a href="${e(p.link)}">${F.mode==='site'?'Follow on Instagram':'View on Instagram'}</a></div></div><div class="lr">${P.map((q,i)=>i===at?'':`<button type="button" data-p="${i}" aria-label="Show ${e(q.kind)}: ${e(q.media[0].alt)}"><img src="${e(q.media[0].src)}" alt="" loading="lazy" style="object-position:${e(q.media[0].pos||'50% 50%')}"></button>`).join('')}</div></div></div>`;
